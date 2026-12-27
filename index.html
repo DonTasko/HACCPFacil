@@ -172,19 +172,37 @@ body{
   flex:1;min-width:0;
 }
 .logo-pill{
-  width:34px;height:34px;
+  width:38px;height:38px;
   background:linear-gradient(135deg,var(--acc),var(--acc2));
-  border-radius:10px;
+  border-radius:12px;
   display:grid;place-items:center;
-  font-size:17px;flex-shrink:0;
+  font-size:19px;flex-shrink:0;
 }
 .topbar-name{
   font-family:'Syne',sans-serif;
-  font-size:16px;font-weight:700;
+  font-size:17px;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.topbar-sub{font-size:11px;color:var(--txt3);margin-top:1px}
+.topbar-sub{font-size:12px;color:var(--yellow);margin-top:1px}
 .topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+/* Avatar redondo com emblema (NC em aberto) */
+.tb-avatar{
+  position:relative;width:40px;height:40px;border-radius:50%;
+  border:none;cursor:pointer;flex-shrink:0;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  display:grid;place-items:center;font-size:19px;line-height:1;
+  box-shadow:0 4px 16px rgba(59,130,246,.45);
+  -webkit-tap-highlight-color:transparent;
+}
+.tb-avatar:active{transform:scale(.94)}
+.tb-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:17px;height:17px;padding:0 4px;border-radius:9px;
+  background:var(--red);color:#fff;
+  font-family:'Inter',sans-serif;font-size:10px;font-weight:700;line-height:1;
+  display:grid;place-items:center;
+  box-shadow:0 0 0 2px var(--s1);
+}
 .date-chip{
   font-family:'JetBrains Mono',monospace;
   font-size:10px;color:var(--txt2);
@@ -223,17 +241,23 @@ body{
   padding-bottom:env(safe-area-inset-bottom);
 }
 .nav-btn{
+  position:relative;
   flex:1;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:3px;
   cursor:pointer;border:none;background:none;
-  color:var(--txt3);font-size:10px;
+  color:var(--txt3);font-size:11px;
   font-family:'Inter',sans-serif;font-weight:500;
   transition:color .2s;
   padding:8px 4px;
   -webkit-tap-highlight-color:transparent;
 }
-.nav-btn .nb-icon{font-size:20px;line-height:1}
-.nav-btn.active{color:var(--acc)}
+.nav-btn .nb-icon{font-size:22px;line-height:1}
+.nav-btn.active{color:var(--txt);font-weight:700}
+.nav-btn.active::before{
+  content:'';position:absolute;top:-1px;left:50%;
+  width:34px;height:3px;border-radius:0 0 3px 3px;
+  background:var(--acc);transform:translateX(-50%);
+}
 .nav-btn.active .nb-icon{
   filter:drop-shadow(0 0 6px rgba(59,130,246,.6));
 }
@@ -479,7 +503,7 @@ tr:active td{background:var(--s2)}
 .section-hd{margin-bottom:16px}
 .section-hd h2{
   font-family:'Syne',sans-serif;
-  font-size:22px;font-weight:800;
+  font-size:26px;font-weight:800;letter-spacing:-.02em;
 }
 .section-hd p{font-size:13px;color:var(--txt2);margin-top:4px}
 
@@ -866,85 +890,132 @@ input[type=range]::-webkit-slider-thumb{
 /* ════════════════════════════════
    LAUNCHER DASHBOARD
 ════════════════════════════════ */
-.kpi-strip{
-  display:grid;grid-template-columns:repeat(5,1fr);
-  background:var(--s1);border:1px solid var(--border);
-  border-radius:var(--r);overflow:hidden;
-  margin-bottom:14px;
+/* Cartão principal do Início */
+.hero-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(59,130,246,.10),rgba(99,102,241,.04) 55%,transparent),var(--s1);
+  border:1px solid var(--border);border-radius:24px;
+  padding:18px 16px 16px;margin-bottom:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
 }
-.kpi-item{
-  padding:10px 4px;text-align:center;
-  border-right:1px solid var(--border);
-  border-bottom:1px solid var(--border);
+.hero-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.14em;
+  color:var(--txt2);text-transform:uppercase;
 }
-.kpi-item:nth-child(5n){border-right:none}
-.kpi-item:nth-last-child(-n+5){border-bottom:none}
-.kpi-val{
-  font-family:'JetBrains Mono',monospace;
-  font-size:18px;font-weight:700;line-height:1;
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  margin:6px 0 8px;color:var(--txt);
 }
-.kpi-item.c-blue .kpi-val{color:var(--acc)}
-.kpi-item.c-green .kpi-val{color:var(--green)}
-.kpi-item.c-yellow .kpi-val{color:var(--yellow)}
-.kpi-item.c-red .kpi-val{color:var(--red)}
-.kpi-item.c-orange .kpi-val{color:#f97316}
-.kpi-item.c-purple .kpi-val{color:#a855f7}
-.kpi-item.c-cyan .kpi-val{color:#06b6d4}
-.kpi-item.c-teal .kpi-val{color:#10b981}
-.kpi-lbl{font-size:9px;color:var(--txt3);margin-top:3px;line-height:1.2}
+.hero-sub{font-size:13px;line-height:1.5;color:var(--txt2);margin-bottom:16px}
+.hero-btn{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;border-radius:14px;padding:12px 14px;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s;
+}
+.hero-btn:active{transform:scale(.98)}
+.hero-btn-primary{
+  border:none;color:#fff;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  box-shadow:0 6px 18px rgba(59,130,246,.3);
+}
+.hero-btn-secondary{
+  margin-top:10px;background:var(--s2);
+  border:1px solid var(--border);color:var(--txt);
+}
+.hero-foot{margin-top:14px;font-size:12px;color:var(--txt2)}
+.hero-foot a{
+  color:var(--txt);font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;
+}
 
+/* Exportar — cartão de exportação rápida */
+.qx-card{
+  border-color:rgba(59,130,246,.35);border-radius:18px;
+  background:linear-gradient(135deg,rgba(59,130,246,.07),rgba(99,102,241,.04)),var(--s1);
+}
+.qx-eyebrow{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt2)}
+.qx-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin:4px 0 6px;color:var(--txt)}
+.qx-desc{font-size:12.5px;line-height:1.5;color:var(--txt2);margin-bottom:14px}
+.qx-card .form-row>.form-group{min-width:0}
+.qx-card .form-input{width:100%;min-width:0;max-width:100%;padding-left:10px;padding-right:8px;font-size:14px}
+.qx-btn{width:auto;margin-top:14px;padding:11px 16px;font-size:13px;border-radius:10px}
+
+/* Títulos de secção do Início */
+.sec-title{
+  font-family:'Syne',sans-serif;
+  font-size:17px;font-weight:800;letter-spacing:-.01em;
+  color:var(--txt);margin:4px 2px 10px;
+}
+
+/* Acompanhamento — mosaicos número + legenda */
+.track-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:8px;margin-bottom:22px;
+}
+.track-tile{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:16px;padding:13px 12px;
+}
+.track-val{
+  font-family:'JetBrains Mono',monospace;
+  font-size:20px;font-weight:700;line-height:1;
+  color:var(--txt);min-width:14px;
+}
+.track-lbl{font-size:12px;line-height:1.25;color:var(--txt2);min-width:0}
+
+/* Registos — cartões com ícone à esquerda */
 .launcher-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-bottom:14px;
+  gap:8px;
+  margin-bottom:20px;
 }
 .lnch-btn{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-areas:"ico lbl" "ico cnt";
+  column-gap:10px;row-gap:5px;align-items:center;
+  min-width:0;text-align:left;
   background:var(--s1);border:1px solid var(--border);
-  border-radius:var(--r);padding:18px 12px 14px;
-  display:flex;flex-direction:column;
-  align-items:center;gap:8px;
+  border-radius:18px;padding:11px 10px;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   transition:all .15s;position:relative;
   overflow:hidden;
 }
-.lnch-btn::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,var(--lc,var(--acc)),transparent 70%);
-  opacity:.06;pointer-events:none;
-}
-.lnch-btn::after{
-  content:'';position:absolute;
-  top:0;left:0;right:0;height:3px;
-  background:var(--lc,var(--acc));
-  border-radius:var(--r) var(--r) 0 0;
-}
-.lnch-btn:active{transform:scale(.95);background:var(--s2)}
+.lnch-btn:active{transform:scale(.97);background:var(--s2)}
 .lnch-icon-wrap{
-  width:64px;height:64px;
-  background:rgba(255,255,255,.07);
-  border-radius:18px;
+  grid-area:ico;
+  width:38px;height:38px;
+  background:var(--s2);
+  border-radius:12px;
   display:grid;place-items:center;
-  border:1px solid rgba(255,255,255,.1);
+  border:1px solid var(--border);
   flex-shrink:0;
 }
-.lnch-icon{font-size:30px;line-height:1}
+.lnch-icon{font-size:19px;line-height:1}
 .lnch-label{
+  grid-area:lbl;align-self:end;
   font-family:'Syne',sans-serif;
-  font-size:13px;font-weight:700;
-  color:var(--txt);text-align:center;
-  line-height:1.2;
+  font-size:clamp(12px,3.6vw,14px);font-weight:700;
+  color:var(--txt);text-align:left;
+  line-height:1.2;overflow-wrap:anywhere;
 }
 .lnch-count{
+  grid-area:cnt;justify-self:start;align-self:start;
   font-family:'JetBrains Mono',monospace;
-  font-size:11px;font-weight:600;
-  padding:2px 10px;border-radius:20px;
+  font-size:10.5px;font-weight:600;
+  padding:2px 8px;border-radius:8px;
   background:var(--s2);
   color:var(--txt2);
   border:1px solid var(--border);
-  min-width:36px;text-align:center;
+  white-space:nowrap;
 }
+.lnch-count:empty{display:none}
 .lnch-count-nc{
   background:rgba(239,68,68,.15);
   color:var(--red);
@@ -956,7 +1027,7 @@ input[type=range]::-webkit-slider-thumb{
 }
 @media(min-width:640px){
   .launcher-grid{grid-template-columns:repeat(4,1fr)}
-  .kpi-val{font-size:22px}
+  .track-grid{grid-template-columns:repeat(5,1fr)}
 }
 
 /* ════════════════════════════════
@@ -1424,6 +1495,10 @@ input[type=range]::-webkit-slider-thumb{
         <span id="sb-cloud-icon">☁️</span>
         <span id="sb-sync-dot" style="display:none;position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--green)"></span>
       </button>
+      <button class="tb-avatar" id="tb-avatar" onclick="navigate('nc')" title="Não conformidades em aberto" aria-label="Não conformidades em aberto">
+        <span>🛡️</span>
+        <span class="tb-badge" id="tb-badge" style="display:none">0</span>
+      </button>
     </div>
   </div>
 
@@ -1436,52 +1511,33 @@ input[type=range]::-webkit-slider-thumb{
       <!-- Alert banner (config warning) -->
       <div id="dash-alert"></div>
 
-      <!-- KPI strip -->
-      <div class="kpi-strip">
-        <div class="kpi-item c-blue">
-          <div class="kpi-val" id="s-temp">0</div>
-          <div class="kpi-lbl">🌡️ Temp.</div>
-        </div>
-        <div class="kpi-item c-green">
-          <div class="kpi-val" id="s-limp">0</div>
-          <div class="kpi-lbl">🧹 Limpeza</div>
-        </div>
-        <div class="kpi-item c-orange">
-          <div class="kpi-val" id="s-oleo">0</div>
-          <div class="kpi-lbl">🫙 Óleos</div>
-        </div>
-        <div class="kpi-item c-purple">
-          <div class="kpi-val" id="s-sob">0</div>
-          <div class="kpi-lbl">🍮 Sobrems.</div>
-        </div>
-        <div class="kpi-item c-cyan">
-          <div class="kpi-val" id="s-rec">0</div>
-          <div class="kpi-lbl">📦 Recepção</div>
-        </div>
-        <div class="kpi-item c-green">
-          <div class="kpi-val" id="s-hort">0</div>
-          <div class="kpi-lbl">🥬 Hortíc.</div>
-        </div>
-        <div class="kpi-item c-red">
-          <div class="kpi-val" id="s-tconf">0</div>
-          <div class="kpi-lbl">🔥 T°Conf.</div>
-        </div>
-        <div class="kpi-item c-teal">
-          <div class="kpi-val" id="s-chk">0</div>
-          <div class="kpi-lbl">✅ Checks</div>
-        </div>
-        <div class="kpi-item c-yellow">
-          <div class="kpi-val" id="s-nc">0</div>
-          <div class="kpi-lbl">⚠️ NC aber.</div>
-        </div>
-        <div class="kpi-item c-red">
-          <div class="kpi-val" id="s-val">0</div>
-          <div class="kpi-lbl">📅 Alertas</div>
-        </div>
+      <!-- Cartão principal -->
+      <section class="hero-card">
+        <div class="hero-eyebrow">HACCP Pro</div>
+        <h1 class="hero-title">Painel de controlo</h1>
+        <p class="hero-sub">Registe os controlos do dia e mantenha a documentação pronta para uma inspeção.</p>
+        <button type="button" class="hero-btn hero-btn-primary" onclick="navigate('temp')">Registar temperatura</button>
+        <button type="button" class="hero-btn hero-btn-secondary" onclick="quickPdf()">Descarregar PDF para inspeção</button>
+        <div class="hero-foot">PDF: últimos 30 dias. <a href="#" onclick="navigate('exp');return false">Escolher datas</a></div>
+      </section>
+
+      <!-- Acompanhamento -->
+      <div class="sec-title">Acompanhamento</div>
+      <div class="track-grid">
+        <div class="track-tile"><span class="track-val" id="s-temp">0</span><span class="track-lbl">Temperaturas hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-limp">0</span><span class="track-lbl">Limpezas hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-oleo">0</span><span class="track-lbl">Óleos hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-sob">0</span><span class="track-lbl">Sobremesas hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-rec">0</span><span class="track-lbl">Receções hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-hort">0</span><span class="track-lbl">Hortícolas hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-tconf">0</span><span class="track-lbl">Confeção hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-chk">0</span><span class="track-lbl">Verificações hoje</span></div>
+        <div class="track-tile"><span class="track-val" id="s-nc">0</span><span class="track-lbl">NC em aberto</span></div>
+        <div class="track-tile"><span class="track-val" id="s-val">0</span><span class="track-lbl">Validades até 7 dias</span></div>
       </div>
 
-      <!-- Module launcher grid - Registos Diários -->
-      <div style="padding:8px 12px 4px;font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.5px;text-transform:uppercase">Registos Diários</div>
+      <!-- Module launcher grid - Registos diários -->
+      <div class="sec-title">Registos diários</div>
       <div class="launcher-grid" id="grid-diarios">
 
         <button class="lnch-btn mod-btn" data-mod="temp" onclick="navigate('temp')">
@@ -1547,7 +1603,7 @@ input[type=range]::-webkit-slider-thumb{
       </div>
 
       <!-- Registos Ocasionais -->
-      <div id="section-ocasionais" style="padding:8px 12px 4px;font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.5px;text-transform:uppercase;margin-top:4px">Registos Ocasionais</div>
+      <div id="section-ocasionais" class="sec-title">Registos ocasionais</div>
       <div class="launcher-grid" id="grid-ocasionais">
 
         <button class="lnch-btn mod-btn" data-mod="oleo_rec" onclick="navigate('oleo_rec');closeMore()">
@@ -1577,7 +1633,7 @@ input[type=range]::-webkit-slider-thumb{
       </div>
 
       <!-- Utilitários -->
-      <div style="padding:8px 12px 4px;font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.5px;text-transform:uppercase;margin-top:4px">Utilitários</div>
+      <div class="sec-title">Utilitários</div>
       <div class="launcher-grid">
         <button class="lnch-btn" onclick="navigate('exp');closeMore()">
           <div class="lnch-icon-wrap" style="--lc:#6366f1"><span class="lnch-icon">📤</span></div>
@@ -2609,11 +2665,29 @@ input[type=range]::-webkit-slider-thumb{
     <div class="page" id="page-exp">
       <div class="section-hd"><h2>📤 Exportar</h2><p>PDF para arquivo e inspecções · Backup de dados</p></div>
 
+      <!-- EXPORTAÇÃO RÁPIDA -->
+      <div class="card qx-card">
+        <div class="qx-eyebrow">Exportação rápida</div>
+        <div class="qx-title">Registos HACCP para inspeção</div>
+        <p class="qx-desc">Reúne <span id="qx-count">8</span> tipos de registos HACCP do período escolhido e abre o relatório completo, pronto a guardar em PDF.</p>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label" for="qx-de">De</label>
+            <input type="date" class="form-input" id="qx-de">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label" for="qx-ate">Até</label>
+            <input type="date" class="form-input" id="qx-ate">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary qx-btn" onclick="quickPdfFromInputs()">Descarregar PDF para inspeção</button>
+      </div>
+
       <!-- PDF REPORT -->
       <div class="card" style="border-color:rgba(59,130,246,.3);background:linear-gradient(135deg,rgba(59,130,246,.04),rgba(99,102,241,.04))">
         <div class="card-hd" style="margin-bottom:16px">
           <div>
-            <div class="card-title" style="color:var(--acc)">📋 Relatório PDF</div>
+            <div class="card-title" style="color:var(--acc)">📋 Relatório PDF personalizado</div>
             <div class="card-sub">Para arquivo HACCP e inspecções da ASAE / DGAV</div>
           </div>
           <div style="font-size:28px">🖨️</div>
@@ -3417,7 +3491,7 @@ input[type=range]::-webkit-slider-thumb{
   <!-- ── BOTTOM NAV ── -->
   <nav class="bottom-nav">
     <button class="nav-btn active" onclick="navigate('dash')" id="nb-dash">
-      <span class="nb-icon">📊</span>Dashboard
+      <span class="nb-icon">📊</span>Início
     </button>
     <button class="nav-btn" onclick="navigate('temp')" id="nb-temp">
       <span class="nb-icon">🌡️</span>Temp.
@@ -3553,7 +3627,7 @@ function navigate(page){
   if(page==='tconf'){setNow('tc-dt');populateColabs('tc-colab');setToday('tc-flt');renderTconfTbl();updateTconfLimit();updateTconfConf()}
   if(page==='chk'){setToday('ck-data');populateColabs('ck-colab');renderChkForm();renderChkTbl()}
   if(page==='nc'){setNow('nc-dt');populateColabs('nc-colab');renderNcTbl()}
-  if(page==='exp') { initPdfMod(); updatePdfPreview(); updatePdfAreaFilter(); ghUpdateSyncCard(); initPdfPeriod(); }
+  if(page==='exp') { initPdfMod(); updatePdfPreview(); updatePdfAreaFilter(); ghUpdateSyncCard(); initPdfPeriod(); initQuickExport(); }
   if(page==='cfg') loadCfg();
 }
 
@@ -4515,6 +4589,12 @@ function updateDashStats(){
   document.getElementById('s-chk').textContent=nChk;
   document.getElementById('s-nc').textContent=nNcAb;
   document.getElementById('s-val').textContent=nVal;
+  // Emblema do avatar no cabeçalho = não conformidades em aberto
+  const tbBadge=document.getElementById('tb-badge');
+  if(tbBadge){
+    tbBadge.textContent=nNcAb>9?'9+':String(nNcAb);
+    tbBadge.style.display=nNcAb>0?'grid':'none';
+  }
 
   // Launcher counts — show total records, highlight today where relevant
   const fmtCount = (n, nToday) => nToday!==null ? (nToday>0?`${nToday} hoje`:`${n} total`) : (n>0?`${n}`:'0');
@@ -6130,18 +6210,21 @@ const CK_ITEMS_PDF = {
   'Documentação':[{id:'d1',l:'Registos de temperatura em dia'},{id:'d2',l:'Registos de limpeza preenchidos'},{id:'d3',l:'Plano HACCP disponível'},{id:'d4',l:'Certificados de desinsetização em arquivo'},{id:'d5',l:'Mapa de alergénios actualizado'}]
 };
 
-function generatePDF(){
-  const selectedMods = getPdfModSelected();
+// opts.quick = exportação rápida (Início / Exportar): todos os temas, relatório completo,
+// sem filtro de área, datas dadas em opts.de / opts.ate — não toca nas escolhas do relatório personalizado.
+function generatePDF(opts){
+  const quick = (opts && opts.quick) ? opts : null;
+  const selectedMods = quick ? PDF_MODS.map(m=>m.k) : getPdfModSelected();
   if(!selectedMods.length){
     const warn = document.getElementById('pdf-mod-warn');
     if(warn){ warn.style.display='block'; setTimeout(()=>warn.style.display='none',3000); }
     toast('Seleccione pelo menos um tema.','warn');
     return;
   }
-  const de = document.getElementById('pdf-de').value;
-  const ate = document.getElementById('pdf-ate').value;
-  const isSummary = document.getElementById('pdf-type-sum').checked;
-  const areaFilters = getPdfAreaSelected(); // array — pode ser vazio (sem filtro) ou múltiplos
+  const de = quick ? (quick.de||'') : document.getElementById('pdf-de').value;
+  const ate = quick ? (quick.ate||'') : document.getElementById('pdf-ate').value;
+  const isSummary = quick ? false : document.getElementById('pdf-type-sum').checked;
+  const areaFilters = quick ? [] : getPdfAreaSelected(); // array — pode ser vazio (sem filtro) ou múltiplos
   const areaFilter  = areaFilters.length === 1 ? areaFilters[0] : ''; // para compatibilidade
   const cfg = DB.getObj('config');
 
@@ -6671,6 +6754,37 @@ function initPdfPeriod(){
     return btn && btn.style.borderColor.includes('var(--acc)');
   });
   if(!anyActive) setPdfPeriod('curr');
+}
+
+// ─── EXPORTAÇÃO RÁPIDA (cartão do Início + cartão do topo de Exportar) ───
+function _isoLocal(d){
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+function quickPdfRange(days){
+  const ate = new Date();
+  const de  = new Date();
+  de.setDate(de.getDate() - (days-1));
+  return { de:_isoLocal(de), ate:_isoLocal(ate) };
+}
+function quickPdf(de, ate){
+  const r = quickPdfRange(30);
+  de  = de  || r.de;
+  ate = ate || r.ate;
+  if(de > ate){ toast('A data inicial é posterior à data final.','warn'); return; }
+  generatePDF({ quick:true, de, ate });
+}
+function quickPdfFromInputs(){
+  quickPdf(document.getElementById('qx-de')?.value, document.getElementById('qx-ate')?.value);
+}
+function initQuickExport(){
+  const r   = quickPdfRange(30);
+  const de  = document.getElementById('qx-de');
+  const ate = document.getElementById('qx-ate');
+  if(de  && !de.value)  de.value  = r.de;
+  if(ate && !ate.value) ate.value = r.ate;
+  const n = document.getElementById('qx-count');
+  if(n) n.textContent = PDF_MODS.length;
 }
 
 // ─── PDF MODULE MULTI-SELECT ───────────────────────────────
