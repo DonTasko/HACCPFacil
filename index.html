@@ -169,8 +169,9 @@ body{
 }
 .topbar-logo{
   display:flex;align-items:center;gap:9px;
-  flex:1;min-width:0;
+  flex:1 1 0;min-width:0;
 }
+.topbar-txt{flex:1 1 0;min-width:0;overflow:hidden}
 .logo-pill{
   width:38px;height:38px;
   background:linear-gradient(135deg,var(--acc),var(--acc2));
@@ -182,8 +183,9 @@ body{
   font-family:'Syne',sans-serif;
   font-size:17px;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  min-width:0;max-width:100%;
 }
-.topbar-sub{font-size:12px;color:var(--yellow);margin-top:1px}
+.topbar-sub{font-size:12px;color:var(--yellow);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 /* Avatar redondo com emblema (NC em aberto) */
 .tb-avatar{
@@ -195,6 +197,13 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 .tb-avatar:active{transform:scale(.94)}
+.tb-partner{flex-shrink:1;min-width:0}
+@media(max-width:400px){
+  .topbar{padding-left:12px;padding-right:12px;gap:8px}
+  .topbar-right{gap:4px}
+  .tb-partner{max-width:56px}
+  .tb-partner img{max-width:48px!important}
+}
 .tb-badge{
   position:absolute;top:-4px;right:-4px;
   min-width:17px;height:17px;padding:0 4px;border-radius:9px;
@@ -965,7 +974,7 @@ input[type=range]::-webkit-slider-thumb{
   font-size:20px;font-weight:700;line-height:1;
   color:var(--txt);min-width:14px;
 }
-.track-lbl{font-size:12px;line-height:1.25;color:var(--txt2);min-width:0}
+.track-lbl{font-size:12px;line-height:1.25;color:var(--txt2);min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}
 
 /* Registos — cartões com ícone à esquerda */
 .launcher-grid{
@@ -975,13 +984,14 @@ input[type=range]::-webkit-slider-thumb{
   margin-bottom:20px;
 }
 .lnch-btn{
+  container-type:inline-size;
   display:grid;
   grid-template-columns:auto minmax(0,1fr);
   grid-template-areas:"ico lbl" "ico cnt";
-  column-gap:10px;row-gap:5px;align-items:center;
+  column-gap:8px;row-gap:5px;align-items:center;
   min-width:0;text-align:left;
   background:var(--s1);border:1px solid var(--border);
-  border-radius:18px;padding:11px 10px;
+  border-radius:18px;padding:11px 9px;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   transition:all .15s;position:relative;
@@ -990,7 +1000,7 @@ input[type=range]::-webkit-slider-thumb{
 .lnch-btn:active{transform:scale(.97);background:var(--s2)}
 .lnch-icon-wrap{
   grid-area:ico;
-  width:38px;height:38px;
+  width:34px;height:34px;
   background:var(--s2);
   border-radius:12px;
   display:grid;place-items:center;
@@ -1001,9 +1011,14 @@ input[type=range]::-webkit-slider-thumb{
 .lnch-label{
   grid-area:lbl;align-self:end;
   font-family:'Syne',sans-serif;
-  font-size:clamp(12px,3.6vw,14px);font-weight:700;
+  font-size:clamp(11px,3.3vw,14px);font-weight:700;
   color:var(--txt);text-align:left;
-  line-height:1.2;overflow-wrap:anywhere;
+  line-height:1.2;
+  overflow-wrap:normal;word-break:normal;hyphens:manual;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+@supports (font-size:1cqw){
+  .lnch-label{font-size:clamp(10px,6.6cqw,14px)}
 }
 .lnch-count{
   grid-area:cnt;justify-self:start;align-self:start;
@@ -1026,8 +1041,14 @@ input[type=range]::-webkit-slider-thumb{
   .launcher-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:640px){
-  .launcher-grid{grid-template-columns:repeat(4,1fr)}
-  .track-grid{grid-template-columns:repeat(5,1fr)}
+  .launcher-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .track-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media(max-width:340px){
+  .lnch-icon-wrap{width:30px;height:30px;border-radius:10px}
+  .lnch-icon{font-size:16px}
+  .lnch-btn{column-gap:6px;padding:10px 8px}
+  .track-tile{padding:12px 9px;gap:6px}
 }
 
 /* ════════════════════════════════
@@ -1478,14 +1499,14 @@ input[type=range]::-webkit-slider-thumb{
   <div class="topbar">
     <div class="topbar-logo">
       <div class="logo-pill" id="logo-pill-tap">🛡️</div>
-      <div>
+      <div class="topbar-txt">
         <div class="topbar-name" id="tb-name" onclick="navigate('cfg');setTimeout(()=>switchCfgTab('empresa'),100)" style="cursor:pointer" title="Clique para editar empresa">HACCP Pro</div>
         <div class="topbar-sub" id="tb-sub">Segurança Alimentar</div>
       </div>
     </div>
     <div class="topbar-right">
       <!-- Logo do parceiro — visível só se configurado -->
-      <div id="partner-logo-wrap" style="display:none;align-items:center;padding:3px 8px 3px 0;border-right:1px solid var(--border2);margin-right:0">
+      <div id="partner-logo-wrap" class="tb-partner" style="display:none;align-items:center;padding:3px 8px 3px 0;border-right:1px solid var(--border2);margin-right:0">
         <img id="partner-logo-img" src="" alt="" style="height:26px;width:auto;max-width:64px;object-fit:contain;border-radius:4px">
         <span id="partner-logo-nome" style="display:none"></span>
       </div>
@@ -2669,7 +2690,7 @@ input[type=range]::-webkit-slider-thumb{
       <div class="card qx-card">
         <div class="qx-eyebrow">Exportação rápida</div>
         <div class="qx-title">Registos HACCP para inspeção</div>
-        <p class="qx-desc">Reúne <span id="qx-count">8</span> tipos de registos HACCP do período escolhido e abre o relatório completo, pronto a guardar em PDF.</p>
+        <p class="qx-desc">Reúne <span id="qx-count">12</span> secções de registos HACCP do período escolhido num relatório A4 horizontal, pronto a guardar em PDF. Não substitui uma cópia de segurança dos dados.</p>
         <div class="form-row">
           <div class="form-group" style="margin-bottom:0">
             <label class="form-label" for="qx-de">De</label>
@@ -6796,7 +6817,7 @@ function quickPdf(de, ate){
   de  = de  || r.de;
   ate = ate || r.ate;
   if(de > ate){ toast('A data inicial é posterior à data final.','warn'); return; }
-  generatePDF({ quick:true, de, ate });
+  generateInspectionPdf(de, ate);
 }
 function quickPdfFromInputs(){
   quickPdf(document.getElementById('qx-de')?.value, document.getElementById('qx-ate')?.value);
@@ -6808,7 +6829,298 @@ function initQuickExport(){
   if(de  && !de.value)  de.value  = r.de;
   if(ate && !ate.value) ate.value = r.ate;
   const n = document.getElementById('qx-count');
-  if(n) n.textContent = PDF_MODS.length;
+  if(n) n.textContent = INSP_SECTIONS.length;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PDF DE INSPEÇÃO — A4 horizontal, 12 secções (Exportação rápida)
+// Só lê dados; não altera registos, sincronização nem QR.
+// ═══════════════════════════════════════════════════════════
+function _iE(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function _iOk(v){return typeof v==='string' && /^\d{4}-\d{2}-\d{2}/.test(v)}
+function _iDia(v){return _iOk(v) ? v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4) : '—'}
+function _iDH(v){
+  if(!_iOk(v)) return '—';
+  var h = /^\d{4}-\d{2}-\d{2}[T ](\d{2}:\d{2})/.exec(v);
+  return _iDia(v)+(h?' '+h[1]:'');
+}
+function _iJ(arr,sep){return arr.filter(function(x){return x!==''&&x!=null&&x!=='—'}).map(_iE).join(sep||' · ')||'-'}
+function _iTemp(v){return (v===''||v==null||isNaN(parseFloat(v)))?'':parseFloat(v)+' °C'}
+
+// st(r) devolve [classe, texto] para a célula "Estado"
+const INSP_SECTIONS = [
+  { k:'temp', f:'datetime', title:'Temperaturas de equipamentos', w:[13,20,17,20,30],
+    head:['Data / hora','Equipamento / tipo','Leitura / limites','Estado / colaborador','Ação / observações'], st:3,
+    row:function(r){
+      var s = r.conforme===true?['ok','Conforme']:r.conforme===false?['nc','Não conforme']:['','Sem avaliação'];
+      var lim = (r.tmin!==''&&r.tmin!=null&&r.tmax!==''&&r.tmax!=null&&!isNaN(parseFloat(r.tmin))&&!isNaN(parseFloat(r.tmax)))
+        ? parseFloat(r.tmin)+' °C a '+parseFloat(r.tmax)+' °C' : 'Sem limites';
+      return [[_iDH(r.datetime)], [_iJ([r.equipamento,r.tipo])], [_iJ([_iTemp(r.temperatura),lim])],
+              [s[1]+' · '+(r.colaborador?_iE(r.colaborador):'-'), s[0]], [_iJ([r.accao,r.obs])]];
+    }},
+  { k:'limp', f:'datetime', title:'Limpeza e desinfeção', w:[13,22,22,20,23],
+    head:['Data / hora','Local / zonas','Tipo / produtos','Estado / equipa','Observações'], st:3,
+    row:function(r){
+      var m={ok:['ok','Conforme'],nc:['nc','Não conforme'],parc:['warn','Parcial']}, s=m[r.conformidade]||['','-'];
+      var zonas = Array.isArray(r.zonas)?r.zonas.join(', '):(r.zonas||'');
+      return [[_iDH(r.datetime)], [_iJ([r.local,zonas])], [_iJ([r.tipo,r.produto])],
+              [s[1]+' · '+_iJ([r.colaborador,r.verificador]), s[0]], [_iJ([r.obs])]];
+    }},
+  { k:'rec', f:'datetime', title:'Receção de mercadorias', w:[13,20,14,17,36],
+    head:['Data / hora','Fornecedor / produto','Quantidade / temp.','Decisão / colaborador','Controlos / observações'], st:3,
+    row:function(r){
+      var m={aceite:['ok','Aceite'],rejeitado:['nc','Rejeitado'],cond:['warn','Aceite condicionalmente']}, s=m[r.decisao]||['',r.decisao||'-'];
+      var c=r.checks||{}, yn=function(v){return v===true?'sim':v===false?'não':'-'};
+      var ctr='Embalagem: '+yn(c.emb)+'; Rotulagem: '+yn(c.rot)+'; Validade: '+yn(c.val)+'; Aspeto: '+yn(c.org)+'; Veículo: '+yn(c.veic);
+      return [[_iDH(r.datetime)], [_iJ([r.fornecedor,r.produto])], [_iJ([r.qtd,_iTemp(r.temperatura)])],
+              [s[1]+' · '+_iJ([r.colaborador]), s[0]], [_iE(ctr)+(r.obs?' · '+_iE(r.obs):'')]];
+    }},
+  { k:'oleo', f:'data', title:'Óleos de fritura', w:[10,22,16,22,30],
+    head:['Data','Equipamento','Leituras','Decisão / colaborador','Método / observações'], st:3,
+    row:function(r){
+      var s = r.conforme===true?'ok':r.conforme===false?'nc':'';
+      return [[_iDia(r.data)], [_iJ([r.equipamento])],
+              [_iJ([(r.polar!==''&&r.polar!=null)?r.polar+'% polares':'', _iTemp(r.temperatura)])],
+              [_iJ([r.decisao,r.colaborador]), s], [_iJ([r.metodo,r.obs])]];
+    }},
+  { k:'val', f:'data', title:'Controlo de validades', w:[10,24,18,22,26],
+    head:['Data','Produto / lote','Validade / local','Estado / colaborador','Qtd. / observações'], st:3,
+    row:function(r){
+      var m={ok:['ok','Dentro do prazo'],aviso:['warn','A expirar'],exp:['nc','Expirado'],ret:['warn','Retirado']}, s=m[r.estado]||['',r.estado||'-'];
+      return [[_iDia(r.data)], [_iJ([r.produto,r.lote])], [_iJ([_iDia(r.validade)==='—'?'':_iDia(r.validade),r.local])],
+              [s[1]+' · '+_iJ([r.colaborador]), s[0]], [_iJ([r.qtd,r.obs])]];
+    }},
+  { k:'sob', f:'datetime', title:'Sobremesas e alergénios', w:[12,18,26,17,27],
+    head:['Data / hora','Produto / qtd.','Temperaturas / validade','Estado / colaborador','Alergénios / observações'], st:3,
+    row:function(r){
+      var cfg={}; (DB.get('cfg_sobremesas')||[]).forEach(function(x){if(x.nome)cfg[x.nome]=x.alergenios||''});
+      var m={ok:['ok','Conforme'],obs:['warn','Com observações'],nc:['nc','Não conforme']}, s=m[r.conformidade]||['','-'];
+      var t=[]; if(r.tempConf)t.push('Confeção: '+r.tempConf+' °C'); if(r.tempArm)t.push('Conservação: '+r.tempArm+' °C');
+      if(r.validade)t.push('Consumir até '+_iDia(r.validade));
+      return [[_iDH(r.datetime)], [_iJ([r.tipo,r.qtd])], [_iJ(t)],
+              [s[1]+' · '+_iJ([r.colaborador]), s[0]], [_iJ([r.alergenios||cfg[r.tipo]||'',r.obs])]];
+    }},
+  { k:'tconf', f:'datetime', title:'Temperaturas de confeção', w:[13,22,20,20,25],
+    head:['Data / hora','Alimento / tipo','Leitura / mínimo','Estado / colaborador','Método / observações'], st:3,
+    row:function(r){
+      var m={ok:['ok','Conforme'],nc:['nc','Não conforme']}, s=m[r.conformidade]||['','-'];
+      return [[_iDH(r.datetime)], [_iJ([r.alimento,r.tipo])],
+              [_iJ([_iTemp(r.temperatura), (r.temp_min!==''&&r.temp_min!=null)?'Mín.: '+r.temp_min+' °C':''])],
+              [s[1]+' · '+_iJ([r.colaborador]), s[0]], [_iJ([r.metodo,r.obs])]];
+    }},
+  { k:'hort', f:'datetime', title:'Desinfeção de hortícolas', w:[13,22,26,18,21],
+    head:['Data / hora','Produto / qtd.','Método / desinfetante','Estado / colaborador','Tempo / observações'], st:3,
+    row:function(r){
+      var m={ok:['ok','Conforme'],nc:['nc','Não conforme']}, s=m[r.conf]||['',r.conf||'-'];
+      return [[_iDH(r.datetime)], [_iJ([r.produto,r.quantidade])], [_iJ([r.metodo,r.desinf])],
+              [s[1]+' · '+_iJ([r.colaborador]), s[0]], [_iJ([r.tempo?r.tempo+' min':'',r.obs])]];
+    }},
+  { k:'chk', f:'data', title:'Listas de verificação', w:[12,22,24,42],
+    head:['Data','Colaborador','Resultado','Observações'], st:2,
+    row:function(r){
+      var sc=parseFloat(r.score), s = isNaN(sc)?['','-']:sc>=90?['ok',sc+'%']:sc>=70?['warn',sc+'%']:['nc',sc+'%'];
+      return [[_iDia(r.data)], [_iJ([r.colaborador])],
+              [s[1]+' · OK: '+(r.ok!=null?_iE(r.ok):'-')+' · NC: '+(r.nc!=null?_iE(r.nc):'-'), s[0]], [_iJ([r.obs])]];
+    }},
+  { k:'pragas', f:'data', title:'Controlo de pragas', w:[10,22,24,18,26],
+    head:['Data','Tipo / praga','Empresa / produto','Estado','Locais / próxima visita / observações'], st:3,
+    row:function(r){
+      var m={ok:['ok','Conforme'],nc:['nc','Não conforme'],em_tratamento:['warn','Em tratamento']}, s=m[r.conf]||['',r.conf||'-'];
+      return [[_iDia(r.data)], [_iJ([r.tipo,r.praga])], [_iJ([r.empresa,r.produto])], [s[1], s[0]],
+              [_iJ([r.locais, r.proxima?'Próxima: '+_iDia(r.proxima):'', r.obs])]];
+    }},
+  { k:'oleo_rec', f:'data', title:'Recolha de óleos usados', w:[10,14,26,24,26],
+    head:['Data','Quantidade','Operador / guia','Destino / colaborador','Observações'], st:-1,
+    row:function(r){
+      return [[_iDia(r.data)], [(r.quantidade!==''&&r.quantidade!=null)?_iE(r.quantidade)+' L':'-'],
+              [_iJ([r.operador,r.guia?'Guia: '+r.guia:''])], [_iJ([r.destino,r.colaborador])], [_iJ([r.obs])]];
+    }},
+  { k:'nc', f:'datetime', title:'Não conformidades e ações corretivas', w:[11,14,25,30,20],
+    head:['Data / hora','Área / gravidade','Descrição / causa','Ação imediata / preventiva','Estado / prazo'], st:4,
+    row:function(r){
+      var m={fechada:['ok','Fechada'],aberta:['nc','Aberta'],em_tratamento:['warn','Em tratamento']}, s=m[r.estado]||['',r.estado||'-'];
+      var g={critica:'Crítica',maior:'Maior',menor:'Menor'}[r.gravidade]||r.gravidade;
+      return [[_iDH(r.datetime)], [_iJ([r.area,g])], [_iJ([r.descricao,r.causa?'Causa: '+r.causa:''])],
+              [_iJ([r.accaoImediata?'Imediata: '+r.accaoImediata:'', r.accaoPreventiva?'Preventiva: '+r.accaoPreventiva:''])],
+              [s[1]+(r.prazo?' · Prazo: '+_iDia(r.prazo):''), s[0]]];
+    }},
+];
+
+function _iTable(sec, rows){
+  var cg='<colgroup>'+sec.w.map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup>';
+  var th='<thead><tr>'+sec.head.map(function(h){return '<th>'+_iE(h)+'</th>'}).join('')+'</tr></thead>';
+  var tb='<tbody>'+rows.map(function(r){
+    return '<tr>'+sec.row(r).map(function(c,i){
+      var cls = (i===sec.st && c[1]) ? ' class="t-'+c[1]+'"' : '';
+      return '<td'+cls+'>'+c[0]+'</td>';
+    }).join('')+'</tr>';
+  }).join('')+'</tbody>';
+  return '<table>'+cg+th+tb+'</table>';
+}
+
+function _iQrSection(title, cols, rows, mapRow){
+  var sec={w:cols.w, head:cols.head, st:-1, row:mapRow};
+  return '<section class="sec"><h2>'+_iE(title)+' ('+rows.length+')</h2>'+
+    (rows.length?_iTable(sec,rows):'<p class="empty">Sem registos no período.</p>')+'</section>';
+}
+
+async function inspFetchQr(de, ate){
+  if(typeof SB==='undefined' || !SB.user || !SB.client) return {state:'offline'};
+  try{
+    var q=function(tipo,cols){
+      return SB.client.from('haccp_registos').select(cols).eq('tipo',tipo)
+        .gte('data',de).lte('data',ate).order('data',{ascending:true}).order('hora',{ascending:true}).limit(500);
+    };
+    var res = await Promise.race([
+      Promise.all([ q('temperaturas','data,hora,funcionario,equipamento,temperatura,turno,acao,observacoes'),
+                    q('limpeza','data,hora,funcionario,area,tipo_limpeza,produtos,observacoes') ]),
+      new Promise(function(_,rej){setTimeout(function(){rej(new Error('tempo esgotado'))},8000)})
+    ]);
+    if(res[0].error) throw res[0].error;
+    if(res[1].error) throw res[1].error;
+    return {state:'ok', temp:res[0].data||[], limp:res[1].data||[]};
+  }catch(e){
+    return {state:'erro', msg:(e&&e.message)||'erro desconhecido'};
+  }
+}
+
+function buildInspectionHtml(o){
+  var cfg=o.cfg, per=_iDia(o.de)+' a '+_iDia(o.ate);
+  var now=new Date(), pad=function(n){return String(n).padStart(2,'0')};
+  var gerado=pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear()+', '+pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+  var idLinha=['NIF: '+(cfg.nif||'—'),'Responsável: '+(cfg.responsavel||'—'),'Morada: '+(cfg.morada||'—')].map(_iE).join(' · ');
+
+  var qrNote='';
+  if(o.qr.state==='offline') qrNote='Registos online (QR) não consultados: entre na conta associada ao estabelecimento e aguarde a ligação.';
+  else if(o.qr.state==='erro') qrNote='Registos online (QR) não obtidos ('+_iE(o.qr.msg)+'). Tente novamente com ligação à internet.';
+  else qrNote='Registos recebidos por QR incluídos no anexo final, separados dos totais da app.';
+
+  var head=
+    '<div class="hdr"><div class="eyebrow">HACCP Pro / Exportação para inspeção</div>'+
+    '<h1>Registos HACCP</h1><div class="sub">Relatório para inspeção</div></div>'+
+    '<div class="idrow"><div><span>Estabelecimento</span><b>'+_iE(cfg.nome||'Estabelecimento')+'</b></div>'+
+    '<div><span>Período dos registos</span><b>'+per+'</b></div>'+
+    '<div><span>Gerado em</span><b>'+gerado+'</b></div></div>'+
+    '<div class="idline">'+idLinha+'</div>';
+
+  var tiles=
+    '<h3>Resumo dos registos na app</h3><div class="tiles">'+
+    '<div><span>Registos na app</span><b>'+o.total+'</b></div>'+
+    '<div><span>Temperaturas fora dos limites</span><b class="c-nc">'+o.tForaLim+'</b></div>'+
+    '<div><span>Temperaturas sem avaliação</span><b class="c-nc">'+o.tSemAval+'</b></div>'+
+    '<div><span>Ocorrências NC em aberto / tratamento</span><b class="c-nc">'+o.ncAbertas+'</b></div></div>'+
+    '<div class="notes"><p>'+qrNote+'</p>'+
+    (o.semData?'<p class="warn">'+o.semData+' registo(s) na app sem data válida não foram incluídos.</p>':'')+
+    '<p>Exportação de apoio à inspeção. Não é uma certificação, não substitui o plano HACCP e os documentos de suporte, nem é uma cópia de segurança dos dados. Não inclui dados médicos, fotografias nem anexos.</p></div>';
+
+  var secs=o.secoes.map(function(s){
+    return '<section class="sec"><h2>'+_iE(s.def.title)+' ('+s.rows.length+')</h2>'+
+      (s.rows.length?_iTable(s.def,s.rows):'<p class="empty">Sem registos no período.</p>')+'</section>';
+  }).join('');
+
+  var annex='';
+  if(o.qr.state==='ok'){
+    annex=
+      '<div class="annex"><h3>Anexo — Registos recebidos por QR (não incluídos nos totais da app)</h3></div>'+
+      _iQrSection('QR · Temperaturas',{w:[14,20,22,14,30],head:['Data / hora','Funcionário','Equipamento','Temperatura','Ação / observações']},o.qr.temp,
+        function(r){return [[_iE(_iDia(r.data))+(r.hora?' '+_iE(String(r.hora).slice(0,5)):'')],[_iJ([r.funcionario,r.turno])],[_iJ([r.equipamento])],
+          [(r.temperatura!=null?_iE(r.temperatura)+' °C':'-')],[_iJ([r.acao,r.observacoes])]]})+
+      _iQrSection('QR · Limpeza',{w:[14,20,20,22,24],head:['Data / hora','Funcionário','Área / tipo','Produtos','Observações']},o.qr.limp,
+        function(r){return [[_iE(_iDia(r.data))+(r.hora?' '+_iE(String(r.hora).slice(0,5)):'')],[_iJ([r.funcionario])],[_iJ([r.area,r.tipo_limpeza])],
+          [_iJ([r.produtos])],[_iJ([r.observacoes])]]});
+    if(o.qr.temp.length>=500||o.qr.limp.length>=500) annex+='<div class="notes"><p class="warn">Anexo limitado aos primeiros 500 registos de cada tipo.</p></div>';
+  }
+
+  var foot='HACCP Pro | '+per;
+  var css=
+  '@page{size:A4 landscape;margin:0}*{box-sizing:border-box}html,body{margin:0}'+
+  'body{font-family:Arial,Helvetica,sans-serif;color:#1a2433;background:#e5e8ed;font-size:9.5px;line-height:1.35}'+
+  '#src{display:none}'+
+  '.page{width:297mm;height:209.5mm;margin:0 auto 10px;background:#fff;position:relative;overflow:hidden;padding:9mm 10mm 14mm}'+
+  '.pg-body{height:100%;overflow:hidden}'+
+  '.pg-foot{position:absolute;left:10mm;right:10mm;bottom:5mm;display:flex;justify-content:space-between;border-top:1px solid #d5dbe3;padding-top:2.5mm;font-size:8px;color:#5b6778}'+
+  '.hdr{border-top:4px solid #17375e;padding-top:7px}.eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#17375e}'+
+  'h1{font-size:28px;color:#17375e;margin:8px 0 3px;line-height:1.1}.sub{font-size:13px;color:#5b6778;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e1e5eb}'+
+  '.idrow{display:flex;gap:10px;margin:6px 0 4px}.idrow>div{flex:1}.idrow span{display:block;font-size:7.5px;font-weight:700;text-transform:uppercase;color:#5b6778;letter-spacing:.03em}.idrow b{font-size:11px}'+
+  '.idline{font-size:8.5px;color:#5b6778;margin:2px 0 8px}'+
+  'h3{font-size:11.5px;color:#17375e;margin:8px 0 5px}.annex h3{font-size:13px;border-top:3px solid #17375e;padding-top:8px;margin-top:0}'+
+  '.tiles{display:flex;gap:8px}.tiles>div{flex:1;background:#eef2f7;border-radius:4px;padding:7px 9px}.tiles span{display:block;font-size:7.5px;font-weight:700;text-transform:uppercase;color:#4a5a70;min-height:19px}.tiles b{display:block;font-size:19px;color:#17375e;margin-top:2px}.tiles b.c-nc{color:#a3281d}'+
+  '.notes{margin:6px 0 4px;font-size:8px;color:#5b6778}.notes p{margin:2px 0}.notes .warn{color:#8a4b00;font-weight:700}'+
+  '.sec{margin:10px 0 6px}h2{font-size:12px;color:#17375e;margin:0 0 5px}h2 .cont{font-weight:400;font-size:9px;color:#5b6778}'+
+  'table{width:100%;border-collapse:collapse;table-layout:fixed}th{background:#17375e;color:#fff;text-align:left;font-size:8.5px;padding:5px 7px}'+
+  'td{padding:5px 7px;font-size:8.5px;vertical-align:top;border-bottom:1px solid #edf0f4;word-wrap:break-word;overflow-wrap:anywhere}tbody tr:nth-child(even) td{background:#f6f8fb}'+
+  'td.t-ok{background:#e3f4e8!important;color:#1d6b3a}td.t-nc{background:#fbe3e0!important;color:#a3281d}td.t-warn{background:#fdf0d5!important;color:#8a5a00}'+
+  'tr{page-break-inside:avoid}.empty{font-size:9px;color:#5b6778;margin:2px 0 4px}'+
+  '@media print{body{background:#fff;zoom:1!important}.page{margin:0;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}}'+
+  '-webkit-print-color-adjust:exact;print-color-adjust:exact';
+  css = css.replace(/-webkit-print-color-adjust:exact;print-color-adjust:exact$/,'html{-webkit-print-color-adjust:exact;print-color-adjust:exact}');
+
+  var js =
+  '(function(){var FOOT='+JSON.stringify(foot).replace(/</g,'\\u003c')+';'+
+  'var src=document.getElementById("src"),out=document.getElementById("out"),body,pages=[];'+
+  'function np(){var p=document.createElement("div");p.className="page";var b=document.createElement("div");b.className="pg-body";'+
+  'var f=document.createElement("div");f.className="pg-foot";f.innerHTML="<span></span><span class=pn></span>";f.firstChild.textContent=FOOT;'+
+  'p.appendChild(b);p.appendChild(f);out.appendChild(p);pages.push(p);body=b;return b}'+
+  'function over(){return body.scrollHeight>body.clientHeight+1}'+
+  'np();'+
+  'Array.prototype.slice.call(src.children).forEach(function(blk){'+
+  ' var tbl=blk.tagName==="SECTION"?blk.querySelector("table"):null;'+
+  ' if(!tbl){body.appendChild(blk);if(over()&&body.children.length>1){body.removeChild(blk);np();body.appendChild(blk)}return}'+
+  ' var h=blk.querySelector("h2"),thead=tbl.querySelector("thead"),cg=tbl.querySelector("colgroup"),rows=Array.prototype.slice.call(tbl.querySelectorAll("tbody tr")),sec,tb;'+
+  ' function start(first){sec=document.createElement("section");sec.className="sec";var hh=h.cloneNode(true);if(!first)hh.insertAdjacentHTML("beforeend"," <span class=cont>(continuação)</span>");sec.appendChild(hh);'+
+  '  var t=tbl.cloneNode(false);if(cg)t.appendChild(cg.cloneNode(true));t.appendChild(thead.cloneNode(true));tb=document.createElement("tbody");t.appendChild(tb);sec.appendChild(t);body.appendChild(sec)}'+
+  ' start(true);'+
+  ' rows.forEach(function(r){tb.appendChild(r);if(over()){'+
+  '  if(tb.children.length===1){body.removeChild(sec);if(body.children.length)np();start(true);tb.appendChild(r)}'+
+  '  else{tb.removeChild(r);np();start(false);tb.appendChild(r)}}})'+
+  '});'+
+  'pages.forEach(function(p,i){p.querySelector(".pn").textContent="Página "+(i+1)+" de "+pages.length});'+
+  'try{if(!window.matchMedia("print").matches&&window.innerWidth&&window.innerWidth<1123){document.body.style.zoom=window.innerWidth/1123}}catch(e){}'+
+  '})();';
+
+  return '<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>HACCP Pro — Exportação para inspeção</title><style>'+css+'</style></head><body>'+
+    '<div id="out"></div><div id="src">'+head+tiles+secs+annex+'</div><script>'+js+'<\/script></body></html>';
+}
+
+async function generateInspectionPdf(de, ate){
+  var cfg = DB.getObj('config');
+  var total=0, semData=0, secoes=[];
+  INSP_SECTIONS.forEach(function(def){
+    var all=DB.get(def.k)||[];
+    var validos=all.filter(function(r){return _iOk(r[def.f])});
+    semData += all.length - validos.length;
+    var rows=validos.filter(function(r){var d=r[def.f].slice(0,10);return d>=de && d<=ate})
+      .sort(function(a,b){return String(a[def.f]).localeCompare(String(b[def.f]))});
+    total += rows.length;
+    secoes.push({def:def, rows:rows});
+  });
+
+  if(total===0){
+    var datas=[];
+    INSP_SECTIONS.forEach(function(def){(DB.get(def.k)||[]).forEach(function(r){if(_iOk(r[def.f]))datas.push(r[def.f].slice(0,10))})});
+    if(datas.length){
+      datas.sort();
+      toast('Sem registos entre '+_iDia(de)+' e '+_iDia(ate)+'. Existem registos de '+_iDia(datas[0])+' a '+_iDia(datas[datas.length-1])+': ajuste as datas.','warn');
+    } else {
+      toast('Ainda não há registos guardados nesta app para exportar.','warn');
+    }
+    return;
+  }
+
+  var temps = secoes.filter(function(s){return s.def.k==='temp'})[0].rows;
+  var ncs   = secoes.filter(function(s){return s.def.k==='nc'})[0].rows;
+  toast('A preparar o relatório…','ok');
+  var qr = await inspFetchQr(de, ate);
+  var html = buildInspectionHtml({
+    cfg:cfg, de:de, ate:ate, total:total, semData:semData, secoes:secoes, qr:qr,
+    tForaLim: temps.filter(function(r){return r.conforme===false}).length,
+    tSemAval: temps.filter(function(r){return r.conforme!==true && r.conforme!==false}).length,
+    ncAbertas: ncs.filter(function(r){return r.estado!=='fechada'}).length
+  });
+  showPdfPreviewInApp(html);
+  var pv=document.getElementById('pdf-preview-text');
+  if(pv) pv.textContent='✅ '+total+' registos · '+_iDia(de)+' a '+_iDia(ate);
+  toast('📋 Relatório pronto! Carregue em Imprimir.','ok');
 }
 
 // ─── PDF MODULE MULTI-SELECT ───────────────────────────────
