@@ -6271,6 +6271,23 @@ function generatePDF(opts){
   selected.forEach(k => totalRecords += getData(k).length);
 
   if(totalRecords === 0){
+    // Exportação rápida: diz onde estão os registos em vez de uma mensagem vaga
+    if(quick){
+      const datas = [];
+      selected.forEach(k=>{
+        DB.get(k).forEach(r=>{
+          const d=(r[k==='oleo'||k==='val'||k==='chk'?'data':'datetime']||r.datetime||r.data||r.createdAt||'').slice(0,10);
+          if(d) datas.push(d);
+        });
+      });
+      if(datas.length){
+        datas.sort();
+        toast(`Sem registos entre ${fdo(de)} e ${fdo(ate)}. Existem registos de ${fdo(datas[0])} a ${fdo(datas[datas.length-1])}: ajuste as datas.`,'warn');
+      } else {
+        toast('Ainda não há registos guardados nesta app para exportar.','warn');
+      }
+      return;
+    }
     toast('Sem registos para o período/área seleccionada.','warn');
     return;
   }
