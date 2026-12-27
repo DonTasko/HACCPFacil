@@ -2838,8 +2838,8 @@ input[type=range]::-webkit-slider-thumb{
       <div class="card" style="border-color:rgba(139,92,246,.3);background:linear-gradient(135deg,rgba(139,92,246,.04),rgba(99,102,241,.04))">
         <div class="card-hd" style="margin-bottom:14px">
           <div>
-            <div class="card-title" style="color:#a78bfa">🐙 Sincronização GitHub</div>
-            <div class="card-sub">Arquiva todos os registos no GitHub · Acesso de qualquer dispositivo</div>
+            <div class="card-title" style="color:#a78bfa">☁️ Cópia na nuvem</div>
+            <div class="card-sub">Guarda todos os registos na nuvem · Acesso de qualquer dispositivo</div>
           </div>
           <div id="gh-sync-dot" style="width:12px;height:12px;border-radius:50%;background:var(--txt3);flex-shrink:0;margin-top:4px"></div>
         </div>
@@ -2850,7 +2850,7 @@ input[type=range]::-webkit-slider-thumb{
             <span id="gh-sync-icon">⚪</span>
             <span id="gh-sync-label" style="font-size:13px;font-weight:600">A verificar...</span>
           </div>
-          <div id="gh-sync-detail" style="font-size:12px;color:var(--txt3)">Configure o token em ⚙️ Configurações → Sincronização GitHub</div>
+          <div id="gh-sync-detail" style="font-size:12px;color:var(--txt3)">Preencha o NIF em ⚙️ Configurações → Empresa</div>
         </div>
 
         <!-- Pending changes -->
@@ -2863,10 +2863,10 @@ input[type=range]::-webkit-slider-thumb{
         <div style="display:flex;flex-direction:column;gap:8px">
           <button class="btn btn-primary" onclick="syncToGitHub()" id="gh-btn-push"
             style="background:linear-gradient(135deg,#7c3aed,#6366f1);box-shadow:0 4px 14px rgba(124,58,237,.3)">
-            ☁️ Guardar no GitHub
+            ☁️ Guardar na nuvem
           </button>
           <button class="btn btn-secondary" onclick="syncFromGitHub()" id="gh-btn-pull">
-            ⬇️ Importar do GitHub <span style="font-size:11px;color:var(--green)">(junta registos)</span>
+            ⬇️ Importar da nuvem <span style="font-size:11px;color:var(--green)">(junta registos)</span>
           </button>
           <button class="btn btn-secondary btn-sm" onclick="diagGitHub()" id="gh-btn-diag"
             style="font-size:12px;color:var(--txt2)">
@@ -2874,7 +2874,7 @@ input[type=range]::-webkit-slider-thumb{
           </button>
           <button class="btn btn-ghost btn-sm" onclick="syncReplaceFromGitHub()" id="gh-btn-replace"
             style="color:var(--red);border-color:rgba(239,68,68,.3);font-size:12px">
-            🔄 Substituir tudo pelo GitHub
+            🔄 Substituir tudo pela nuvem
           </button>
         </div>
 
@@ -2940,7 +2940,7 @@ input[type=range]::-webkit-slider-thumb{
         <button class="cfg-tab" onclick="switchCfgTab('visual')"><span style="font-size:18px">🎨</span><br><span>Visual</span></button>
         <button class="cfg-tab" onclick="switchCfgTab('modulos')"><span style="font-size:18px">🧩</span><br><span>Módulos</span></button>
         <button class="cfg-tab" onclick="switchCfgTab('notif')"><span style="font-size:18px">🔔</span><br><span>Alertas</span></button>
-        <button class="cfg-tab" onclick="switchCfgTab('github')"><span style="font-size:18px">🐙</span><br><span>GitHub</span></button>
+        <button class="cfg-tab" onclick="switchCfgTab('github')"><span style="font-size:18px">☁️</span><br><span>Nuvem</span></button>
         <button class="cfg-tab" onclick="switchCfgTab('qr')"><span style="font-size:18px">📲</span><br><span>QR Codes</span></button>
       </div>
 
@@ -3386,39 +3386,42 @@ input[type=range]::-webkit-slider-thumb{
 <!-- GITHUB -->
       <div id="cfg-github" style="display:none">
         <div class="cfg-section">
-          <!-- ══ GITHUB ══ -->
-          <div class="cfg-section-hd">🐙 Sincronização com GitHub</div>
+          <!-- ══ NUVEM ══ -->
+          <div class="cfg-section-hd">☁️ Cópia de segurança na nuvem</div>
           <div class="cfg-section-body">
             <div class="alert alert-info" style="margin-bottom:14px">
               <span>ℹ️</span>
-              <div>Configure o URL do servidor para sincronização automática. <strong>Não precisa de token GitHub</strong> — o servidor trata de tudo.</div>
+              <div>A sincronização já está <strong>ativa e pronta a usar</strong>. Não tem de configurar nada: basta ter o <strong>NIF</strong> preenchido em Configurações → Empresa e ligação à internet.</div>
             </div>
             <div class="form-group">
-              <label class="form-label">URL do Servidor (Cloudflare Worker)</label>
-              <input type="url" class="form-input" id="gh-worker-url" placeholder="https://haccp-sync.xxxxx.workers.dev">
-              <div style="font-size:11px;color:var(--txt3);margin-top:5px">Fornecido pelo administrador do HACCP Pro. Necessário para sincronização sem token.</div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Token GitHub <span style="font-weight:400;color:var(--txt3)">(opcional — modo avançado)</span></label>
-              <div style="position:relative">
-                <input type="password" class="form-input" id="gh-token" placeholder="ghp_... (só necessário sem servidor)" style="padding-right:48px">
-                <button onclick="toggleGhToken()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--txt2);cursor:pointer;font-size:16px" id="gh-token-eye">👁️</button>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Estado da Ligação</label>
+              <label class="form-label">Estado</label>
               <div id="gh-status" style="display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r3);padding:12px">
                 <span id="gh-status-icon" style="font-size:20px">⚪</span>
                 <div>
-                  <div id="gh-status-text" style="font-size:13px;font-weight:600">Não configurado</div>
-                  <div id="gh-status-sub" style="font-size:11px;color:var(--txt3);margin-top:2px">Configure o token e teste a ligação</div>
+                  <div id="gh-status-text" style="font-size:13px;font-weight:600">A verificar...</div>
+                  <div id="gh-status-sub" style="font-size:11px;color:var(--txt3);margin-top:2px">Prima "Testar ligação" para confirmar</div>
                 </div>
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px">
-              <button class="btn btn-secondary" onclick="testGitHub()">🔌 Testar Ligação</button>
-              <button class="btn btn-primary" onclick="saveCfg('github')">💾 Guardar Token</button>
-            </div>
+            <button class="btn btn-secondary" onclick="testGitHub()" style="width:100%">🔌 Testar ligação</button>
+
+            <details style="margin-top:16px;border:1px solid var(--border);border-radius:var(--r3);padding:10px 12px">
+              <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--txt2)">⚙️ Opções avançadas (só para técnicos)</summary>
+              <div style="margin-top:12px">
+                <div class="form-group">
+                  <label class="form-label">URL do servidor <span style="font-weight:400;color:var(--txt3)">(deixe vazio para usar o padrão)</span></label>
+                  <input type="url" class="form-input" id="gh-worker-url" placeholder="https://haccp-sync.dontasko-geral.workers.dev">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Token GitHub <span style="font-weight:400;color:var(--txt3)">(opcional — não é necessário)</span></label>
+                  <div style="position:relative">
+                    <input type="password" class="form-input" id="gh-token" placeholder="Deixe vazio" style="padding-right:48px">
+                    <button onclick="toggleGhToken()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--txt2);cursor:pointer;font-size:16px" id="gh-token-eye">👁️</button>
+                  </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveCfg('github')" style="width:100%">💾 Guardar opções avançadas</button>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -4795,6 +4798,8 @@ function loadCfg(){
   // Worker URL
   const workerUrl = localStorage.getItem('h2_worker_url')||'';
   if(document.getElementById('gh-worker-url')) document.getElementById('gh-worker-url').value=workerUrl;
+  // Estado inicial da nuvem (sem pedidos à rede)
+  ghUpdateStatus(c.nif ? 'notoken' : 'nonif');
   // NIF preview
   const nifPrev = document.getElementById('gh-nif-preview');
   if(nifPrev) nifPrev.textContent = c.nif||'[NIF não configurado]';
@@ -4865,8 +4870,8 @@ function saveCfg(tab){
     const tok=document.getElementById('gh-token').value.trim();
     if(tok) localStorage.setItem('h2_gh_token', tok);
     else localStorage.removeItem('h2_gh_token');
-    toast('✅ Configuração GitHub guardada!');
-    ghUpdateStatus(ghUseWorker() ? 'ok' : 'saved');
+    toast('✅ Opções avançadas guardadas!');
+    ghUpdateStatus('saved');
     const nif = DB.getObj('config').nif||'';
     if((workerUrl||tok) && nif && !localStorage.getItem('h2_gh_last_sync')){
       setTimeout(()=>ghCheckAndOfferRestore(), 800);
@@ -4925,7 +4930,7 @@ async function ghFetchRemoteData(){
   if(ghUseWorker()) return ghWorkerPull();
   // Fallback legado — acesso directo com token GitHub
   const tok = ghToken();
-  if(!tok) throw new Error('Configure o token GitHub em ⚙️ Configurações → GitHub ou active a licença.');
+  if(!tok) throw new Error('Ligação à nuvem indisponível.');
   const headers = {'Authorization':'token '+tok,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'};
   const path = ghFilePath();
   const res = await fetch('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+path,{headers});
@@ -4994,12 +4999,14 @@ function ghSetStatus(icon, text, sub, color){
 
 function ghUpdateStatus(state){
   const states = {
-    saved:    ['🔑','Token guardado','Teste a ligação para confirmar','var(--yellow)'],
+    saved:    ['✅','Opções guardadas','Prima "Testar ligação" para confirmar','var(--green)'],
     ok:       ['✅','Ligação OK','Pronto para sincronizar','var(--green)'],
-    error:    ['❌','Erro de ligação','Verifique o token e a ligação à internet','var(--red)'],
+    error:    ['❌','Erro de ligação','Tente novamente dentro de instantes','var(--red)'],
+    offline:  ['📡','Sem ligação à internet','Verifique o Wi-Fi ou os dados móveis e tente novamente','var(--red)'],
+    nonif:    ['⚠️','NIF em falta','Preencha o NIF em Configurações → Empresa','var(--yellow)'],
     syncing:  ['🔄','A sincronizar...','Aguarde','var(--acc)'],
     synced:   ['✅','Sincronizado com sucesso','','var(--green)'],
-    notoken:  ['⚪','Não configurado','Configure o token em ⚙️ Configurações → GitHub','var(--txt3)'],
+    notoken:  ['⚪','Pronto','Prima "Testar ligação" para confirmar','var(--txt3)'],
   };
   const s = states[state]||states.notoken;
   ghSetStatus(s[0], s[1], s[2], s[3]);
@@ -5017,7 +5024,7 @@ function ghUpdateSyncCard(){
   if(!tok && !workerOk){
     if(dot) dot.style.background='var(--txt3)';
     if(lbl) lbl.textContent='Não configurado';
-    if(det) det.textContent='Configure em ⚙️ Configurações → Sincronização GitHub';
+    if(det) det.textContent='Preencha o NIF em ⚙️ Configurações → Empresa';
     return;
   }
   if(!cfg.nif){
@@ -5027,10 +5034,10 @@ function ghUpdateSyncCard(){
     return;
   }
   if(dot) dot.style.background='var(--green)';
-  if(lbl) lbl.textContent = workerOk ? '✅ Servidor configurado' : '✅ Token configurado';
+  if(lbl) lbl.textContent = workerOk ? '✅ Nuvem ativa' : '✅ Token configurado';
   if(det) det.textContent=ls
     ? `Última sync: ${new Date(ls).toLocaleString('pt-PT')}`
-    : 'Nunca sincronizado — prima "Guardar no GitHub"';
+    : 'Nunca sincronizado — prima "Guardar na nuvem"';
 
   ghUpdatePending();
 }
@@ -5075,32 +5082,32 @@ function ghUpdatePending(){
 
 async function testGitHub(){
   ghUpdateStatus('syncing');
-  ghSetStatus('🔄','A testar...','Aguarde','var(--acc)');
+  ghSetStatus('🔄','A testar...','Aguarde um momento','var(--acc)');
+  if(!DB.getObj('config').nif){
+    ghUpdateStatus('nonif');
+    toast('Preencha o NIF em Configurações → Empresa','err');
+    return;
+  }
+  if(navigator.onLine===false){
+    ghUpdateStatus('offline');
+    toast('Sem ligação à internet','err');
+    return;
+  }
   try {
-    const headers = ghHeaders();
-    const res = await fetch(
-      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`,
-      {headers}
-    );
-    if(res.status===200){
-      ghUpdateStatus('ok');
-      toast('✅ Ligação ao GitHub OK!','ok');
-    } else if(res.status===401){
-      ghUpdateStatus('error');
-      ghSetStatus('❌','Token inválido','O token não tem permissões ou expirou','var(--red)');
-      toast('Token inválido — regenere em github.com/settings/tokens','err');
-    } else if(res.status===404){
-      ghUpdateStatus('error');
-      ghSetStatus('❌','Repositório não encontrado','Verifique se o repo haccp-data existe e é privado','var(--red)');
-      toast('Repositório não encontrado','err');
+    await ghWorkerPull();           // só lê: não altera dados
+    ghUpdateStatus('ok');
+    toast('✅ Ligação à nuvem OK!','ok');
+  } catch(e){
+    const msg = String(e&&e.message||'');
+    // fetch() falha com TypeError quando não há rede / servidor inacessível
+    if(e instanceof TypeError || /failed to fetch|network|load failed/i.test(msg)){
+      ghUpdateStatus('offline');
+      toast('Não foi possível contactar o servidor','err');
     } else {
       ghUpdateStatus('error');
-      toast(`Erro ${res.status} — verifique o token`,'err');
+      ghSetStatus('❌','O servidor recusou o pedido', msg||'Tente novamente mais tarde','var(--red)');
+      toast(msg||'Erro no servidor','err');
     }
-  } catch(e){
-    ghUpdateStatus('error');
-    ghSetStatus('❌','Sem ligação à internet','Verifique a ligação e tente novamente','var(--red)');
-    toast('Sem ligação à internet','err');
   }
 }
 
@@ -5181,7 +5188,7 @@ async function syncToGitHub(){
     ghUpdateSyncCardState('error');
     toast(`❌ ${e.message}`,'err');
   } finally {
-    if(btn){ btn.disabled=false; btn.textContent='☁️ Guardar no GitHub'; }
+    if(btn){ btn.disabled=false; btn.textContent='☁️ Guardar na nuvem'; }
   }
 }
 
@@ -5258,7 +5265,7 @@ async function diagGitHub(){
     if(missing.length){
       html += '<div style="margin-top:12px;background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.2);border-radius:var(--r3);padding:10px;font-size:12px;color:var(--yellow);line-height:1.6">'
         + 'Dados em falta no backup: ' + missing.join(', ')
-        + '<br><span style="opacity:.7">No dispositivo original, faca Guardar no GitHub novamente.</span>'
+        + '<br><span style="opacity:.7">No dispositivo original, faca Guardar na nuvem novamente.</span>'
         + '</div>';
     }
 
@@ -5306,7 +5313,7 @@ async function syncFromGitHub(){
     ghUpdateSyncCardState('error');
     toast(`❌ ${e.message}`,'err');
   } finally {
-    if(btn){ btn.disabled=false; btn.textContent='⬇️ Importar do GitHub'; }
+    if(btn){ btn.disabled=false; btn.textContent='⬇️ Importar da nuvem'; }
   }
 }
 
