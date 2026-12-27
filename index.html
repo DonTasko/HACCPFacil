@@ -931,7 +931,7 @@ input[type=range]::-webkit-slider-thumb{
   box-shadow:0 6px 18px rgba(59,130,246,.3);
 }
 .hero-btn-secondary{
-  margin-top:10px;background:var(--s2);
+  margin-top:0;background:var(--s2);
   border:1px solid var(--border);color:var(--txt);
 }
 .hero-foot{margin-top:14px;font-size:12px;color:var(--txt2)}
@@ -974,7 +974,22 @@ input[type=range]::-webkit-slider-thumb{
   font-size:20px;font-weight:700;line-height:1;
   color:var(--txt);min-width:14px;
 }
+.track-tile{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s}
+.track-tile:active{transform:scale(.97);background:var(--s2)}
+.track-tile:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .track-lbl{font-size:12px;line-height:1.25;color:var(--txt2);min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}
+
+/* Resumo dos últimos registos (abre ao tocar num mosaico do Início) */
+.recent-sum .rs-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.recent-sum .rs-hd b{font-family:'Syne',sans-serif;font-size:15px}
+.recent-sum .rs-link{white-space:nowrap;background:none;border:none;color:var(--acc);font-size:12px;font-weight:600;cursor:pointer;padding:4px 0}
+.rs-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:1px solid var(--border);font-size:12.5px}
+.rs-d{color:var(--txt3);font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap}
+.rs-m{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.rs-s{grid-column:2;font-size:11.5px;color:var(--txt2);min-width:0;overflow-wrap:anywhere}
+.rs-s.rs-ok{color:var(--green)}.rs-s.rs-nc{color:var(--red)}.rs-s.rs-warn{color:var(--yellow)}
+.rs-s,.rs-s *{font-family:'Inter',sans-serif!important;font-weight:500!important}
+.rs-empty{font-size:12.5px;color:var(--txt3);padding:8px 0 2px}
 
 /* Registos — cartões com ícone à esquerda */
 .launcher-grid{
@@ -1537,7 +1552,6 @@ input[type=range]::-webkit-slider-thumb{
         <div class="hero-eyebrow">HACCP Pro</div>
         <h1 class="hero-title">Painel de controlo</h1>
         <p class="hero-sub">Registe os controlos do dia e mantenha a documentação pronta para uma inspeção.</p>
-        <button type="button" class="hero-btn hero-btn-primary" onclick="navigate('temp')">Registar temperatura</button>
         <button type="button" class="hero-btn hero-btn-secondary" onclick="quickPdf()">Descarregar PDF para inspeção</button>
         <div class="hero-foot">PDF: últimos 30 dias. <a href="#" onclick="navigate('exp');return false">Escolher datas</a></div>
       </section>
@@ -1545,16 +1559,16 @@ input[type=range]::-webkit-slider-thumb{
       <!-- Acompanhamento -->
       <div class="sec-title">Acompanhamento</div>
       <div class="track-grid">
-        <div class="track-tile"><span class="track-val" id="s-temp">0</span><span class="track-lbl">Temperaturas hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-limp">0</span><span class="track-lbl">Limpezas hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-oleo">0</span><span class="track-lbl">Óleos hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-sob">0</span><span class="track-lbl">Sobremesas hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-rec">0</span><span class="track-lbl">Receções hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-hort">0</span><span class="track-lbl">Hortícolas hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-tconf">0</span><span class="track-lbl">Confeção hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-chk">0</span><span class="track-lbl">Verificações hoje</span></div>
-        <div class="track-tile"><span class="track-val" id="s-nc">0</span><span class="track-lbl">NC em aberto</span></div>
-        <div class="track-tile"><span class="track-val" id="s-val">0</span><span class="track-lbl">Validades até 7 dias</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('temp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('temp')}"><span class="track-val" id="s-temp">0</span><span class="track-lbl">Temperaturas hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('limp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('limp')}"><span class="track-val" id="s-limp">0</span><span class="track-lbl">Limpezas hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('oleo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('oleo')}"><span class="track-val" id="s-oleo">0</span><span class="track-lbl">Óleos hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('sob')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('sob')}"><span class="track-val" id="s-sob">0</span><span class="track-lbl">Sobremesas hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('rec')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('rec')}"><span class="track-val" id="s-rec">0</span><span class="track-lbl">Receções hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('hort')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('hort')}"><span class="track-val" id="s-hort">0</span><span class="track-lbl">Hortícolas hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('tconf')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('tconf')}"><span class="track-val" id="s-tconf">0</span><span class="track-lbl">Confeção hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('chk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('chk')}"><span class="track-val" id="s-chk">0</span><span class="track-lbl">Verificações hoje</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('nc')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('nc')}"><span class="track-val" id="s-nc">0</span><span class="track-lbl">NC em aberto</span></div>
+        <div class="track-tile" role="button" tabindex="0" onclick="openTile('val')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTile('val')}"><span class="track-val" id="s-val">0</span><span class="track-lbl">Validades até 7 dias</span></div>
       </div>
 
       <!-- Module launcher grid - Registos diários -->
@@ -3626,6 +3640,7 @@ const NAV_ITEMS = ['dash','temp','limp','nc','cfg'];
 let currentPage = 'dash';
 
 function navigate(page){
+  if(typeof _rsClear==='function') _rsClear();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   const el = document.getElementById('page-'+page);
@@ -7121,6 +7136,64 @@ async function generateInspectionPdf(de, ate){
   var pv=document.getElementById('pdf-preview-text');
   if(pv) pv.textContent='✅ '+total+' registos · '+_iDia(de)+' a '+_iDia(ate);
   toast('📋 Relatório pronto! Carregue em Imprimir.','ok');
+}
+
+// ─── Mosaico do Início → módulo + resumo dos últimos registos ───
+function openTile(k){
+  navigate(k);
+  renderRecentSummary(k);
+}
+let _rsObs = null;
+function _rsClear(){
+  document.querySelectorAll('.recent-sum').forEach(function(e){e.remove()});
+  if(_rsObs){_rsObs.disconnect(); _rsObs=null}
+}
+function _rsFill(card, def){
+  var all = (DB.get(def.k)||[]).filter(function(r){return _iOk(r[def.f])})
+    .sort(function(a,b){return String(b[def.f]).localeCompare(String(a[def.f]))});
+  var rows = all.slice(0,5);
+  var html = '<div class="rs-hd"><b>Últimos registos</b><button type="button" class="rs-link" onclick="_rsToHistory(this)">Ver histórico ↓</button></div>';
+  if(!rows.length) html += '<div class="rs-empty">Ainda não há registos.</div>';
+  rows.forEach(function(r){
+    var c = def.row(r), st = (def.st>=0 && c[def.st]) ? c[def.st] : null;
+    html += '<div class="rs-row"><span class="rs-d">'+c[0][0]+'</span><span class="rs-m">'+c[1][0]+'</span>'+
+      (st ? '<span class="rs-s'+(st[1]?' rs-'+st[1]:'')+'">'+st[0]+'</span>' : '')+'</div>';
+  });
+  card.innerHTML = html;
+}
+function _rsToHistory(btn){
+  var page = btn.closest('.page'); if(!page) return;
+  var cards = page.querySelectorAll('.card');
+  for(var i=0;i<cards.length;i++){
+    var t = cards[i].querySelector('.card-title');
+    if(t && /^(Histórico|Registos)/.test(t.textContent.trim()) && !cards[i].classList.contains('recent-sum')){
+      cards[i].scrollIntoView({behavior:'smooth',block:'start'}); return;
+    }
+  }
+}
+function renderRecentSummary(k){
+  _rsClear();
+  var def = INSP_SECTIONS.filter(function(d){return d.k===k})[0];
+  var page = document.getElementById('page-'+k);
+  if(!def || !page) return;
+  var card = document.createElement('div');
+  card.className = 'card recent-sum';
+  // fica por baixo do formulário, antes do histórico completo
+  var ref = null, cards = page.querySelectorAll('.card');
+  for(var i=0;i<cards.length;i++){
+    var t = cards[i].querySelector('.card-title');
+    if(t && /^(Histórico|Registos)/.test(t.textContent.trim())){ ref = cards[i]; break; }
+  }
+  if(ref && ref.parentNode) ref.parentNode.insertBefore(card, ref);
+  else page.appendChild(card);
+  _rsFill(card, def);
+  // atualiza quando se guarda um registo novo nesta página
+  var timer=null;
+  _rsObs = new MutationObserver(function(muts){
+    if(muts.every(function(m){return m.target.closest && m.target.closest('.recent-sum')})) return;
+    clearTimeout(timer); timer=setTimeout(function(){ if(card.isConnected) _rsFill(card, def); },200);
+  });
+  _rsObs.observe(page,{childList:true,subtree:true});
 }
 
 // ─── PDF MODULE MULTI-SELECT ───────────────────────────────
