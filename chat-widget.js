@@ -183,7 +183,7 @@
 
     } catch(e) {
       typing.remove();
-      addMsg('bot', 'Sem ligação ao servidor. Contacte-nos em **suporte@haccpdigital.online**.');
+      addMsg('bot', 'Sem ligação ao servidor. Contacte-nos em **geral@haccpdigital.online**.');
     }
 
     send.disabled = false;
